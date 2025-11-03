@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bảng điều khiển - Booking Train</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="../../../../../../src/main/resources/static/css/dashboard.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="src/main/resources/static/js/dashboard.js"></script>
+</head>
+<body>
+<th:block th:replace="~{/admin/booking-management :: sidebar}"></th:block>
+<th:block th:fragment="sidebar">
+    <div class="sidebar">
+        <a href="user/user-management.html"><i class="fas fa-user"></i> Quản lý users</a>
+        <a href="flight/flight-management.html"><i class="fas fa-train"></i> Quản lý chuyến tàu</a>
+        <a href="seat-management.html"><i class="fas fa-chair"></i> Quản lý ghế ngồi</a>
+        <a href="booking-management.html"><i class="fas fa-ticket-alt"></i> Quản lý đặt vé</a>
+        <a href="airport-management.html"><i class="fas fa-globe"></i> Quản lý ga</a>
+        <a href="#"><i class="fas fa-comments"></i> Quản lý phản hồi</a>
+        <a href="#"><i class="fas fa-chart-line"></i> Báo cáo</a>
+    </div>
+</th:block>
+
+<div class="content">
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">BookingTrain Admin</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#"><i class="fas fa-bell"></i><span class="badge">3</span></a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fas fa-user-circle"></i>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+                            <li><a class="dropdown-item" href="#">Profile</a></li>
+                            <li><a class="dropdown-item" href="#">Settings</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="/logout">Logout</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        <div class="row">
+            <div class="col-md-4">
+                <div class="stat-card">
+                    <h3>Doanh thu hôm nay</h3>
+                    <h3 class="text-success">147.000.000₫</h3>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="stat-card">
+                    <h3>Số người dùng mới</h3>
+                    <h3 class="text-info">50</h3>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="stat-card">
+                    <h3>Tổng số chuyến tàu</h3>
+                    <h3 class="text-warning">120</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                Doanh thu hàng tháng
+            </div>
+            <div class="card-body">
+                <div class="chart-container">
+                    <canvas id="revenueChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                Số người dùng đăng ký hàng tháng
+            </div>
+            <div class="card-body">
+                <div class="chart-container">
+                    <canvas id="userChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                Ảnh chuyến tàu
+            </div>
+            <div class="card-body">
+                <img src="mayBay1.jpg" alt="Plane" class="plane-image">
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

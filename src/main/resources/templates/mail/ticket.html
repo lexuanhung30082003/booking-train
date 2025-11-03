@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <style>
+        table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+        th, td {
+            border: 1px solid black;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+    </style>
+</head>
+<body>
+<h3>BookingTrain xin cám ơn quý khách</h3>
+<p>Thông tin vé của quý khách xin truy cập vào đường link bên dưới để kiểm tra</p>
+<table>
+    <tr>
+        <th>Chuyến tàu</th>
+        <th>Họ và tên</th>
+        <th>Thời gian khởi hành</th>
+        <th>Mã vé</th>
+        <th>Vé</th>
+    </tr>
+    <tr>
+        <td><span th:text="${booking.getFlight().getDepartureAirport().getCity()}"></span> đến <span th:text="${booking.getFlight().getArrivalAirport().getCity()}"></span></td>
+        <td th:text="${booking.getName()}"></td>
+        <td th:text="${booking.getFlight().getDepartureTime()}"></td>
+        <td th:text="${booking.getCodeBooking()}"></td>
+        <td>
+            <a th:href="@{${'http://localhost:8080/ticket/' + booking.getBookingId()}}">Click để xem vé</a>
+        </td>
+    </tr>
+</table>
+<p style="color: red">Mọi vấn đề xin liên hệ hotline: 0123456789</p>
+</body>
+</html>
